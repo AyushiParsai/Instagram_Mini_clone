@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instagram Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    background:#fafafa;
+}
+.wrapper{
+    display:flex;
+}
+.sidebar{
+    width:230px;
+    height:100vh;
+    background:#fff;
+    border-right:1px solid #dbdbdb;
+    padding:25px;
+}
+.logo{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+.nav a{
+    display:block;
+    padding:12px;
+    margin-bottom:8px;
+    color:#262626;
+    text-decoration:none;
+    border-radius:6px;
+}
+.nav a:hover{
+    background:#f2f2f2;
+}
+.main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+.feed{
+    width:520px;
+}
+.create-post{
+    background:#fff;
+    border:1px solid #dbdbdb;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+.create-post input,
+.create-post textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #dbdbdb;
+    border-radius:6px;
+}
+.create-post button{
+    width:100%;
+    padding:10px;
+    background:#0095f6;
+    border:none;
+    color:#fff;
+    font-weight:600;
+    border-radius:6px;
+    cursor:pointer;
+}
+.post{
+    background:#fff;
+    border:1px solid #dbdbdb;
+    border-radius:8px;
+    margin-bottom:25px;
+}
+.post-header{
+    display:flex;
+    align-items:center;
+    padding:12px;
+    font-weight:600;
+}
+.post-header img{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    margin-right:10px;
+}
+.post-media img,
+.post-media video{
+    width:100%;
+    max-height:600px;
+    object-fit:cover;
+}
+.post-actions{
+    padding:10px;
+    font-size:22px;
+}
+.post-actions span{
+    margin-right:15px;
+    cursor:pointer;
+}
+.liked{
+    color:red;
+}
+.post-caption{
+    padding:0 12px 12px;
+    font-size:14px;
+}
+.reel video{
+    height:600px;
+}
+.profile{
+    width:280px;
+    margin-left:30px;
+}
+.profile-card{
+    background:#fff;
+    border:1px solid #dbdbdb;
+    padding:15px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">Instagram</div>
+    <div class="nav">
+        <a href="#">🏠 Home</a>
+        <a href="{{ url_for('reels') }}">🎬 Reels</a>
+        <a href="{{ url_for('create') }}">➕ Create</a>
+        <a href="{{ url_for('profile') }}">👤 Profile</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="feed">
+
+<!-- CREATE POST -->
+<div class="create-post">
+    <input id="url" placeholder="Image or Video URL">
+    <textarea id="caption" placeholder="Write caption..."></textarea>
+    <button onclick="addPost()">Post</button>
+</div>
+
+<!-- POSTS -->
+<div id="posts">
+
+<!-- REEL 1 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=21"> travel_diaries</div>
+<div class="post-media">
+<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>travel_diaries</b> Nature love 🌸</div>
+</div>
+
+<!-- REEL 2 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=22"> city_reels</div>
+<div class="post-media">
+<video src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>city_reels</b> City nights 🌃</div>
+</div>
+
+<!-- REEL 3 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=23"> fitness_life</div>
+<div class="post-media">
+<video src="https://media.w3.org/2010/05/bunny/trailer.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>fitness_life</b> Stay strong 💪</div>
+</div>
+
+<!-- REEL 4 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=24"> food_stories</div>
+<div class="post-media">
+<video src="https://media.w3.org/2010/05/video/movie_300.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>food_stories</b> Food vibes 🍔</div>
+</div>
+
+<!-- REEL 5 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=25"> coding_reels</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>coding_reels</b> Code & Chill 💻</div>
+</div>
+
+<!-- REEL 6 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=26"> beach_days</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>beach_days</b> Ocean breeze 🌊</div>
+</div>
+
+<!-- REEL 7 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=27"> dance_world</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>dance_world</b> Move with music 🎶</div>
+</div>
+
+<!-- REEL 8 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=28"> motivation_daily</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>motivation_daily</b> Keep going 🚀</div>
+</div>
+
+<!-- REEL 9 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=29"> tech_world</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>tech_world</b> Tech life ⚙️</div>
+</div>
+
+<!-- REEL 10 -->
+<div class="post reel">
+<div class="post-header"><img src="https://i.pravatar.cc/150?img=30"> daily_life</div>
+<div class="post-media">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4"
+autoplay muted loop controls></video>
+</div>
+<div class="post-actions"><span onclick="like(this)">❤️</span> 💬 🔁</div>
+<div class="post-caption"><b>daily_life</b> Everyday moments ✨</div>
+</div>
+
+</div>
+
+
+<!-- ====== 10 REELS END ====== -->
+
+</div>
+</div>
+
+<!-- PROFILE -->
+<div class="profile">
+<div class="profile-card">
+<h3>{{ user.username }}</h3>
+<p>Logged in successfully</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function like(el){
+    el.classList.toggle("liked");
+}
+
+function addPost(){
+    let url=document.getElementById("url").value;
+    let cap=document.getElementById("caption").value;
+    if(!url)return alert("Enter URL");
+
+    let isVideo=url.endsWith(".mp4");
+
+    let html=`
+    <div class="post ${isVideo?'reel':''}">
+        <div class="post-header">
+            <img src="https://i.pravatar.cc/150">
+            {{ user.username }}
+        </div>
+        <div class="post-media">
+            ${isVideo?`<video src="${url}" autoplay muted loop controls></video>`:`<img src="${url}">`}
+        </div>
+        <div class="post-actions">
+            <span onclick="like(this)">❤️</span> 💬 ✈️
+        </div>
+        <div class="post-caption"><b>{{ user.username }}</b> ${cap}</div>
+    </div>`;
+    document.getElementById("posts").insertAdjacentHTML("afterbegin",html);
+    document.getElementById("url").value="";
+    document.getElementById("caption").value="";
+}
+</script>
+
+</body>
+</html>

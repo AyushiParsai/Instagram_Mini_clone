@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reels • Instagram</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    background:#fafafa;
+    overflow:hidden;
+}
+
+/* REELS CONTAINER */
+.reels{
+    height:100vh;
+    width:100%;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+}
+
+/* SINGLE REEL */
+.reel{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    scroll-snap-align:start;
+    background:#fafafa;
+}
+
+/* VIDEO */
+.reel video{
+    height:100%;
+    max-width:420px;
+    object-fit:cover;
+    border-radius:12px;
+    background:black;
+}
+
+/* RIGHT ACTIONS */
+.actions{
+    position:absolute;
+    right:30px;
+    bottom:120px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    font-size:26px;
+    color:#262626;
+}
+.actions span{
+    cursor:pointer;
+}
+.count{
+    font-size:13px;
+    margin-top:-10px;
+}
+
+/* USER INFO */
+.info{
+    position:absolute;
+    bottom:35px;
+    left:30px;
+    max-width:70%;
+    color:#262626;
+}
+.info b{
+    display:block;
+    margin-bottom:5px;
+}
+.audio{
+    font-size:13px;
+    opacity:0.7;
+}
+
+/* BACK BUTTON */
+.back{
+    position:fixed;
+    top:20px;
+    left:20px;
+    color:#262626;
+    text-decoration:none;
+    font-size:14px;
+    background:#fff;
+    padding:6px 10px;
+    border-radius:6px;
+    border:1px solid #dbdbdb;
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="{{ url_for('dashboard') }}">⬅ Back</a>
+
+<div class="reels">
+
+<!-- REEL 1 -->
+<div class="reel">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop></video>
+<div class="actions">
+    <span onclick="like(this)">❤️</span><div class="count">16.9K</div>
+    <span>💬</span><div class="count">959</div>
+    <span>➤</span>
+    <span>🔖</span>
+</div>
+<div class="info">
+    <b>@awesome_ananya9</b>
+    <div class="audio">🎵 Kabhi Ram Banke</div>
+</div>
+</div>
+
+<!-- REEL 2 -->
+<div class="reel">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" muted loop></video>
+<div class="actions">
+    <span onclick="like(this)">❤️</span><div class="count">12.3K</div>
+    <span>💬</span><div class="count">642</div>
+    <span>➤</span>
+    <span>🔖</span>
+</div>
+<div class="info">
+    <b>@daily_vibes</b>
+    <div class="audio">🎵 Chill beats</div>
+</div>
+</div>
+
+<!-- REEL 3 -->
+<div class="reel">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" muted loop></video>
+<div class="actions">
+    <span onclick="like(this)">❤️</span><div class="count">9.8K</div>
+    <span>💬</span><div class="count">411</div>
+    <span>➤</span>
+    <span>🔖</span>
+</div>
+<div class="info">
+    <b>@dance_world</b>
+    <div class="audio">🎵 Dance mode</div>
+</div>
+</div>
+
+<!-- REEL 4 -->
+<div class="reel">
+<video src="https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4" muted loop></video>
+<div class="actions">
+    <span onclick="like(this)">❤️</span><div class="count">18.1K</div>
+    <span>💬</span><div class="count">1.1K</div>
+    <span>➤</span>
+    <span>🔖</span>
+</div>
+<div class="info">
+    <b>@travel_diaries</b>
+    <div class="audio">🎵 Road trip</div>
+</div>
+</div>
+
+<!-- REEL 5 -->
+<div class="reel">
+<video src="https://media.w3.org/2010/05/sintel/trailer.mp4" muted loop></video>
+<div class="actions">
+    <span onclick="like(this)">❤️</span><div class="count">7.2K</div>
+    <span>💬</span><div class="count">301</div>
+    <span>➤</span>
+    <span>🔖</span>
+</div>
+<div class="info">
+    <b>@cinema_reels</b>
+    <div class="audio">🎵 Movie vibe</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function like(el){
+    el.style.color = el.style.color === "red" ? "#262626" : "red";
+}
+
+/* AUTO PLAY ONLY VISIBLE VIDEO */
+const videos = document.querySelectorAll("video");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.play();
+        }else{
+            entry.target.pause();
+        }
+    });
+},{ threshold:0.6 });
+
+videos.forEach(video => observer.observe(video));
+</script>
+
+</body>
+</html>

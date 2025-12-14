@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Post • Instagram</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    background:#fafafa;
+}
+
+/* MAIN CARD */
+.container{
+    width:430px;
+    margin:70px auto;
+    background:#fff;
+    border-radius:12px;
+    border:1px solid #dbdbdb;
+    overflow:hidden;
+}
+
+/* HEADER */
+.header{
+    padding:14px;
+    text-align:center;
+    font-weight:600;
+    border-bottom:1px solid #dbdbdb;
+    font-size:18px;
+}
+
+/* CONTENT */
+.content{
+    padding:20px;
+}
+
+/* INPUTS */
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:14px;
+    border:1px solid #dbdbdb;
+    border-radius:8px;
+    font-size:14px;
+}
+textarea{
+    resize:none;
+    height:90px;
+}
+
+/* PREVIEW */
+.preview{
+    display:none;
+    margin-bottom:15px;
+}
+.preview img,
+.preview video{
+    width:100%;
+    border-radius:10px;
+}
+
+/* POST BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    background:#0095f6;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#007ed6;
+}
+
+/* FOOTER */
+.footer{
+    padding:14px;
+    text-align:center;
+    border-top:1px solid #dbdbdb;
+}
+.footer a{
+    text-decoration:none;
+    color:#7b1fa2;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        Create new post
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <input id="url" placeholder="Paste image or video URL">
+        <textarea id="caption" placeholder="Write a caption..."></textarea>
+
+        <div class="preview" id="preview"></div>
+
+        <button onclick="createPost()">Post</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </div>
+
+</div>
+
+<script>
+const urlInput = document.getElementById("url");
+const preview = document.getElementById("preview");
+
+urlInput.addEventListener("input", () => {
+    const url = urlInput.value.trim();
+    if(!url){
+        preview.style.display = "none";
+        return;
+    }
+
+    preview.style.display = "block";
+
+    if(url.endsWith(".mp4")){
+        preview.innerHTML = `<video src="${url}" controls muted autoplay></video>`;
+    }else{
+        preview.innerHTML = `<img src="${url}" />`;
+    }
+});
+
+function createPost(){
+    const url = urlInput.value.trim();
+    const caption = document.getElementById("caption").value.trim();
+
+    if(!url){
+        alert("Please add an image or video URL");
+        return;
+    }
+
+    let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    posts.unshift({
+        url: url,
+        caption: caption,
+        isVideo: url.endsWith(".mp4")
+    });
+
+    localStorage.setItem("posts", JSON.stringify(posts));
+
+    window.location.href = "{{ url_for('dashboard') }}";
+}
+</script>
+
+</body>
+</html>

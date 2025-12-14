@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login • Instagram</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            width: 350px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Grand Hotel', cursive;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #a8a8a8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 8px;
+            background-color: #0095f6;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #1877f2;
+        }
+
+        .signup-box {
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px solid #dbdbdb;
+            background: #fff;
+            width: 350px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0095f6;
+            font-weight: 500;
+        }
+
+        @media (max-width: 400px) {
+            .login-container, .signup-box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div>
+        <div class="login-container">
+            <div class="logo">Instagram</div>
+
+            {% for message in get_flashed_messages() %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+        </div>
+
+        <div class="signup-box">
+            Don't have an account?
+            <a href="/register">Sign up</a>
+        </div>
+    </div>
+
+</body>
+</html>
+
